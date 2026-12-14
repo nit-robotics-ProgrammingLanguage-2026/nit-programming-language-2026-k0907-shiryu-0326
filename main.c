@@ -31,7 +31,7 @@ int find(char str[])
             else if (str[i] == 'a') status = 1;
             else status = 0;
             break;
-        }  
+        }
     }
     return 0;
 }
