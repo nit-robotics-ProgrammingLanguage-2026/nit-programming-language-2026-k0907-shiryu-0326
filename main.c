@@ -1,30 +1,37 @@
 #include <stdio.h>
-#include <string.h>
-#include <ctype.h>
-
-int is_palindrome(char str[]);
-
+ 
+int find(char str[]);
+ 
 int main(void)
 {
     char str[100];
-    if (fgets(str, sizeof(str), stdin) != NULL)
-    {
-        // 改行文字を除去
-        str[strcspn(str, "\r\n")] = '\0';
-        if (is_palindrome(str))
-        {
-            printf("OK");
-        }
-        else
-        {
-            printf("NG");
-        }
-    }
+    scanf("%s", str);
+    printf("%d", find(str));
     return 0;
 }
-
-int is_palindrome(char str[])
+ 
+int find(char str[])
 {
-    /* TODO: 大文字小文字同一視・英数字以外無視の回文判定 */
+    int i;
+    int status = 0;
+    for (i = 0; str[i] != '\0'; i++)
+    {
+        switch (status)
+        {
+        case 0:
+            if (str[i] == 'a') status = 1;
+            break;
+        case 1:
+            if (str[i] == 'b') status = 2;
+            else if (str[i] == 'a') status = 1;
+            else status = 0;
+            break;
+        case 2:
+            if (str[i] == 'c') return i - 1;
+            else if (str[i] == 'a') status = 1;
+            else status = 0;
+            break;
+        }
+    }
     return 0;
 }
